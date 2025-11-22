@@ -1,0 +1,129 @@
+# 🌽 Cob Corn POS - Vercel Deployment
+
+## 📁 Files Included
+
+1. **index.html** - Main application (required name for Vercel)
+2. **app-fixed-v3.js** - JavaScript with CASH TRACKING FIXED
+3. **vercel.json** - Vercel configuration
+4. **README.md** - This file
+
+## ✅ What's Fixed
+
+### Cash Tracking (FIXED)
+- **Top Right "Total Cash"**: Now ONLY counts fulfilled cash orders
+- **Before**: Cash updated when order saved (wrong)
+- **After**: Cash updated when order fulfilled (correct)
+
+### Reports Cash (FIXED)
+- **Reports Tab**: Now ONLY counts fulfilled cash orders
+- Cash increases live as orders are fulfilled
+- Pending orders don't affect cash total
+
+## 🚀 Deploy to Vercel
+
+### Option 1: Drag & Drop (Easiest)
+
+1. **Go to**: [https://vercel.com/new](https://vercel.com/new)
+2. **Click**: "Deploy" (bottom of page)
+3. **Drag** this entire folder onto the upload area
+4. **Wait** 30-60 seconds
+5. **Get** your live URL: `https://your-project.vercel.app`
+
+### Option 2: Vercel CLI
+
+```bash
+# Install Vercel CLI
+npm install -g vercel
+
+# Navigate to this folder
+cd path/to/cob-corn-pos
+
+# Deploy
+vercel
+
+# Follow prompts, deploy!
+```
+
+### Option 3: GitHub (Auto-Deploy)
+
+1. Create GitHub repository
+2. Upload these files
+3. Go to [vercel.com/import](https://vercel.com/import)
+4. Connect GitHub and select your repo
+5. Auto-deployed!
+
+## 📱 After Deployment
+
+### Use on iPhone/iPad
+
+1. **Open** your Vercel URL in Safari
+2. **Tap** Share button
+3. **Select** "Add to Home Screen"
+4. **Done**: App icon on home screen!
+
+### Share with Staff
+
+Send the Vercel URL via WhatsApp/SMS
+- Works on any device
+- No downloads needed
+- Professional web app
+
+## ✅ Testing Checklist
+
+After deployment, test:
+
+- [ ] Open URL in browser
+- [ ] Create order with items
+- [ ] Click "Payment Received" (saves as pending)
+- [ ] Check top-right cash = ₹0 (correct - not fulfilled yet)
+- [ ] Click "✓ Fulfill" on pending order
+- [ ] Check top-right cash updates (correct!)
+- [ ] Go to Reports tab
+- [ ] Check cash total matches fulfilled orders
+- [ ] Create another order → Fulfill
+- [ ] Watch cash increase live
+
+## 🔧 Technical Details
+
+### Cash Tracking Logic
+
+```javascript
+// Only counts fulfilled cash orders
+function updateTodayCash() {
+    const cash = orders
+        .filter(o => o.status === 'fulfilled' && 
+                     o.paymentMethod === 'cash' && 
+                     o.date === today)
+        .reduce((sum, o) => sum + o.total, 0);
+    document.getElementById('todayCash').textContent = cash;
+}
+
+// Called when:
+// 1. App loads
+// 2. Order fulfilled
+// 3. Order cancelled
+```
+
+### Reports Logic
+
+```javascript
+// Already filters by fulfilled status
+const periodOrders = orders.filter(order => 
+    order.status === 'fulfilled'
+);
+```
+
+## 📞 Support
+
+- **Vercel Docs**: [https://vercel.com/docs](https://vercel.com/docs)
+- **Vercel Dashboard**: [https://vercel.com/dashboard](https://vercel.com/dashboard)
+
+## 🎉 You're Ready!
+
+Your POS system is now:
+- ✅ Fixed cash tracking
+- ✅ Vercel-ready structure
+- ✅ Mobile-optimized
+- ✅ Professional web app
+
+**Deploy and start using!** 🌽📱
